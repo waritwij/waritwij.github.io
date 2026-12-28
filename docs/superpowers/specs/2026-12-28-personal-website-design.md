@@ -1,0 +1,26 @@
+# Personal website: design
+
+**Status:** approved in conversation, 2026-12-28.
+
+**Intent:** a semi-professional personal site on GitHub Pages hosting both the owner's academic and fun sides. The owner has never built a website; they review the result and give feedback.
+
+**Goals:** Home, Research, Teaching, Playground pages; CV link in the menu; contact and profile links in every footer; works on phones; readable contrast.
+**Non-goals:** backend, blog, contact form, analytics.
+**Anti-goals:** invented biography, papers or teaching details. Unknown content is a clearly marked placeholder.
+
+## Pages
+- **Home:** name, one-line description, short bio, optional photo, links to the other three pages, research first (builder's call: the owner did not name a main audience).
+- **Research:** interests summary, then papers/projects with plain-language explanation and links.
+- **Teaching:** IDKCLASS and Quad Academy, what is taught at each, link to each school.
+- **Playground:** looser grid of picture cards for non-academic side projects.
+
+## Colour
+White background; `#00171F` text; `#003459` menu and footer; `#007EA7` links; `#00A8E8` accents only (too pale for text on white), used most on Playground.
+
+## Approaches
+1. **Hand-written HTML/CSS (picked):** nothing to install or maintain; menu and footer are repeated on each page.
+2. **Jekyll:** shared layouts, but adds templating and a build to understand.
+3. **JavaScript framework:** needs a build pipeline; no benefit for four static pages.
+
+## Left to the builder
+Typography, layout details, placeholder styling, 404 page.
