@@ -29,3 +29,7 @@ Typography, layout details, placeholder styling, 404 page.
 - Main interest is astronomy: subtle twinkling stars in the menu bar and footer. The menu bar stays locked, and the stars drift as the page scrolls.
 - Modern, minimal font: Jost replaces Recursive on every page, including Playground.
 - Blurred palette tints replace the plain white background. Links become `#003459` with a `#00A8E8` underline, because `#007EA7` text is too pale on a tint.
+
+## Revision 2 (owner feedback, 2026-12-28)
+- More sparkle: about twice as many stars, brighter, with stronger twinkling and more glints.
+- Whiter background: tints at roughly half their previous strength.
