@@ -24,3 +24,8 @@ White background; `#00171F` text; `#003459` menu and footer; `#007EA7` links; `#
 
 ## Left to the builder
 Typography, layout details, placeholder styling, 404 page.
+
+## Revision 1 (owner feedback, 2026-12-28)
+- Main interest is astronomy: subtle twinkling stars in the menu bar and footer. The menu bar stays locked, and the stars drift as the page scrolls.
+- Modern, minimal font: Jost replaces Recursive on every page, including Playground.
+- Blurred palette tints replace the plain white background. Links become `#003459` with a `#00A8E8` underline, because `#007EA7` text is too pale on a tint.
