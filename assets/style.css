@@ -19,7 +19,7 @@
 * { box-sizing: border-box; }
 
 /* Keeps things you jump to from hiding under the locked menu bar */
-html { background: var(--white); scroll-padding-top: 7rem; }
+html { background: var(--white); scroll-padding-top: 7.5rem; }
 
 body {
   margin: 0;
@@ -83,11 +83,11 @@ a:hover { text-decoration-color: currentColor; }
   gap: 0.25rem 2rem;
   justify-content: space-between;
   align-items: center;
+  min-height: 6.5rem;
   padding-block: 1rem;
   position: relative; /* above the stars */
 }
-.bottom .wrap { padding-block: 2rem; }
-.brand { font-size: 1.25rem; font-weight: 500; text-decoration: none; }
+.brand { font-weight: 500; text-decoration: none; }
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -96,7 +96,6 @@ a:hover { text-decoration-color: currentColor; }
   padding: 0;
   list-style: none;
 }
-.top .links { font-size: 1.0625rem; }
 .top .links a { display: block; padding-block: 0.35rem; text-decoration: none; border-bottom: 3px solid transparent; }
 .top .links a:hover { border-color: var(--blue); }
 .top .links a[aria-current] { border-color: var(--bright); }
@@ -119,11 +118,11 @@ a:hover { text-decoration-color: currentColor; }
 .about p:first-child { margin-top: 0; }
 .about p { font-size: 1.3125rem; }
 
-.doors { margin: 0; padding: 0 0 clamp(2.5rem, 6vw, 4.5rem); list-style: none; }
-.doors li { display: grid; grid-template-columns: 3fr 2fr; gap: 0.25rem 3rem; align-items: baseline; padding-block: 1.5rem; border-top: 1px solid var(--rule); }
-.doors a { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
-.doors li:first-child a { font-size: clamp(2.5rem, 7vw, 4.5rem); }
-.doors p { margin: 0; }
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); margin: 0; padding: 0 0 clamp(2.5rem, 6vw, 4.5rem); list-style: none; }
+.doors a { display: block; height: 100%; padding-block: 1.25rem; border-top: 2px solid var(--rule); text-decoration: none; }
+.doors a:hover { border-color: var(--bright); }
+.doors strong { display: block; font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.doors span { display: block; margin-top: 0.5rem; color: var(--ink); }
 
 /* Research and Teaching */
 .entry { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 2rem; padding-block: 2rem; border-top: 1px solid var(--rule); }
@@ -145,10 +144,11 @@ a:hover { text-decoration-color: currentColor; }
 .grid article:nth-child(4n + 3) .picture { background: #00a8e840; }
 
 @media (max-width: 44rem) {
-  .about, .doors li, .entry, .schools { grid-template-columns: 1fr; }
+  .about, .doors, .entry, .schools { grid-template-columns: 1fr; }
+  .doors { gap: 0.5rem; }
   .photo { max-width: 12rem; }
   .top .links { font-size: 1rem; column-gap: 0.75rem; }
-  .top .wrap { padding-block: 0.6rem; }
+  .top .wrap { min-height: 0; padding-block: 0.6rem; } /* the locked bar stays slim on phones */
   .grid article, .grid article:nth-child(n) { grid-column: 1 / -1; }
   .string, .play .string { height: 9rem; }
 }

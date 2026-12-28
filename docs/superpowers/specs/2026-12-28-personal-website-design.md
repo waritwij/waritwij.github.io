@@ -33,3 +33,8 @@ Typography, layout details, placeholder styling, 404 page.
 ## Revision 2 (owner feedback, 2026-12-28)
 - More sparkle: about twice as many stars, brighter, with stronger twinkling and more glints.
 - Whiter background: tints at roughly half their previous strength.
+
+## Revision 3 (owner feedback, 2026-12-28)
+- Home links to the three pages are equal in size, side by side, without underlines.
+- Menu bar matches the footer's height and text size (on phones it stays slim, because it is locked in place).
+- Copy-and-paste notes in the page files so the owner can add entries.
