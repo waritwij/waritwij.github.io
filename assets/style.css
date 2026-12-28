@@ -19,7 +19,7 @@
 * { box-sizing: border-box; }
 
 /* Keeps things you jump to from hiding under the locked menu bar */
-html { background: var(--white); scroll-padding-top: 7.5rem; }
+html { background: var(--white); scroll-padding-top: 6.5rem; }
 
 body {
   margin: 0;
@@ -83,8 +83,8 @@ a:hover { text-decoration-color: currentColor; }
   gap: 0.25rem 2rem;
   justify-content: space-between;
   align-items: center;
-  min-height: 6.5rem;
-  padding-block: 1rem;
+  min-height: 4.5rem;
+  padding-block: 0.75rem;
   position: relative; /* above the stars */
 }
 .brand { font-weight: 500; text-decoration: none; }
@@ -113,6 +113,23 @@ a:hover { text-decoration-color: currentColor; }
 .section + .section { padding-top: 0; }
 
 /* Home */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
+
+.hero .lede { max-width: 12em; }
+
+/* Stars sit at their real sky positions, and brighter ones are drawn bigger */
+.constellation { margin: 0; }
+.constellation svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.constellation line { stroke: var(--blue); stroke-width: 1.5; opacity: 0.55; }
+.constellation circle { fill: var(--navy); }
+.constellation .host { fill: var(--bright); }
+.constellation .orbit { fill: none; stroke: var(--bright); stroke-width: 1.5; }
+.constellation .planet { animation: orbit 4.23s linear infinite; } /* its real year is 4.23 days */
+.constellation text { fill: var(--ink); stroke: var(--white); stroke-width: 6; paint-order: stroke; pointer-events: none; }
+.constellation figcaption { margin-top: 0.75rem; font-size: 1rem; line-height: 1.45; max-width: 44ch; }
+@keyframes orbit { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .constellation .planet { animation: none; } }
+
 .about { display: grid; grid-template-columns: 14rem 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
 .photo { display: grid; place-items: center; aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
 .about p:first-child { margin-top: 0; }
@@ -144,11 +161,11 @@ a:hover { text-decoration-color: currentColor; }
 .grid article:nth-child(4n + 3) .picture { background: #00a8e840; }
 
 @media (max-width: 44rem) {
-  .about, .doors, .entry, .schools { grid-template-columns: 1fr; }
+  .hero, .about, .doors, .entry, .schools { grid-template-columns: 1fr; }
   .doors { gap: 0.5rem; }
   .photo { max-width: 12rem; }
   .top .links { font-size: 1rem; column-gap: 0.75rem; }
-  .top .wrap { min-height: 0; padding-block: 0.6rem; } /* the locked bar stays slim on phones */
+  .top .wrap { min-height: 0; padding-block: 0.6rem; }
   .grid article, .grid article:nth-child(n) { grid-column: 1 / -1; }
   .string, .play .string { height: 9rem; }
 }

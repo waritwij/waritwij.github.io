@@ -38,3 +38,9 @@ Typography, layout details, placeholder styling, 404 page.
 - Home links to the three pages are equal in size, side by side, without underlines.
 - Menu bar matches the footer's height and text size (on phones it stays slim, because it is locked in place).
 - Copy-and-paste notes in the page files so the owner can add entries.
+
+## Revision 4 (owner feedback, 2026-12-28)
+- Both bars at the original, smaller menu bar height; text size unchanged.
+- Phones keep the visible menu rather than a drop-down: all five items fit on one row.
+- Home: Pegasus replaces the string, with 51 Pegasi and its planet marked. Strings stay on Playground.
+- Real name and one-line description added.
