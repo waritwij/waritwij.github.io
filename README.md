@@ -20,7 +20,7 @@ My personal website. Plain HTML and CSS, served by GitHub Pages with nothing to 
 On GitHub, open the file from the table, click the pencil icon, change the text, then click **Commit changes**. Once the site is live, the change appears in a minute or two. To add a picture or PDF, use **Add file → Upload files**.
 
 - **Menu and footer** are repeated in every page, including `404.html`, so change them in all five files.
-- **CV:** upload `cv.pdf` next to `index.html`, then add `<li><a href="/cv.pdf">CV</a></li>` after the Playground line in the menu of all five pages.
+- **CV:** edit it in Overleaf, then sync to GitHub from the Overleaf menu. The [CV repository](https://github.com/waritwij/CV) rebuilds the PDF at <https://waritwij.github.io/CV/Warit-Wijitworasart-CV.pdf> a few minutes later.
 
 ## Licence
 

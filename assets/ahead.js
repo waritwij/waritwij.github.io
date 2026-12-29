@@ -1,7 +1,7 @@
 // Fetches the other tabs in advance, so they are ready when you click. GitHub
 // lets browsers keep a page for 10 minutes; after that, pointing at a tab
 // fetches it again.
-const links = [...document.querySelectorAll(".top .links a:not([aria-current])")];
+const links = [...document.querySelectorAll(".top .links a[href$='.html']:not([aria-current])")];
 const fetched = new Map();
 
 function fetchAhead(url) {

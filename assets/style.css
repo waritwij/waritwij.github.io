@@ -259,3 +259,8 @@ a:hover { text-decoration-color: currentColor; }
   .hero { scroll-margin-bottom: calc(100svh - 100lvh - 4rem); } /* so it can't rest part-way */
   .bottom { scroll-snap-align: end; }
 }
+
+/* The smallest phones: keep the menu on one line */
+@media (max-width: 22.25rem) {
+  .top .links { font-size: 0.9rem; column-gap: 0.5rem; }
+}
