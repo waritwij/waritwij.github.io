@@ -44,3 +44,10 @@ Typography, layout details, placeholder styling, 404 page.
 - Phones keep the visible menu rather than a drop-down: all five items fit on one row.
 - Home: Pegasus replaces the string, with 51 Pegasi and its planet marked. Strings stay on Playground.
 - Real name and one-line description added.
+
+## Revision 5 (owner feedback, 2026-12-29)
+- Exoplanet of the week: 13 planets with their constellations, changing every Monday (UTC). Planet data from the NASA Exoplanet Archive.
+- One sky behind the whole site: white stars in the bars, faint blue behind the page.
+- Pages slide sideways between tabs and the stars slide with them. Unsupported browsers change page normally; reduced motion turns it off.
+- No education tab: that belongs in the CV.
+- Bio, email, ORCID and "Right now" list added.

@@ -1,10 +1,14 @@
-// Fills the menu bar and footer with stars. Both are windows onto one sky that
-// drifts as you scroll; brighter stars drift faster, so they look closer.
-// It is decoration: without it the bars are plain navy. Visitors whose device
-// asks for reduced motion get stars that stay still.
+// Draws one sky behind the whole site: white stars in the menu bar and footer,
+// faint blue ones behind the page. It drifts as you scroll and slides when you
+// change tab; brighter stars move more, so they look closer.
+// It is decoration: the site works without it. Visitors whose device asks for
+// reduced motion get stars that stay still.
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const SKY = { width: 4000, height: Math.max(screen.height, 700) };
 const AREA_PER_STAR = 1100; // px²: raise it for fewer stars
+const PAGE_STRENGTH = 0.42; // how visible stars are behind the page, 0 to 1
+const TAB_SHIFT = 700; // px the brightest stars slide per tab
+const SLIDE_TIME = 0.6; // seconds
 
 // The same "random" sky on every page and every visit.
 let seed = 1969;
@@ -23,7 +27,11 @@ const stars = Array.from({ length: (SKY.width * SKY.height) / AREA_PER_STAR }, (
   };
 });
 
-const bars = [...document.querySelectorAll(".top, .bottom")].map((bar) => {
+const page = document.createElement("div");
+page.className = "sky";
+document.body.prepend(page);
+
+const bars = [page, ...document.querySelectorAll(".top, .bottom")].map((bar) => {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   bar.prepend(canvas);
@@ -43,34 +51,46 @@ function resize() {
     canvas.height = bar.clientHeight * scale;
     pen.scale(scale, scale);
   }
-  draw(0);
+  draw((still.matches ? 0 : Date.now() % 1e7) / 1000);
 }
 
-function draw(seconds) {
+// Which tab the sky is at: a whole number at rest, in between while sliding.
+function skyTab(now) {
+  const change = window.tabChange ?? { from: 0, to: 0 };
+  if (still.matches || change.from === change.to) return change.to;
+  change.start ??= now;
+  const t = Math.min(1, (now - change.start) / 1000 / SLIDE_TIME);
+  if (t === 1) change.from = change.to;
+  return change.from + (change.to - change.from) * (1 - (1 - t) ** 3);
+}
+
+function draw(seconds, tab = window.tabChange?.from ?? 0) {
   for (const { bar, pen, words } of bars) {
     const { top, bottom, width, height } = bar.getBoundingClientRect();
     if (!still.matches && (bottom < 0 || top > innerHeight)) continue;
     const scroll = still.matches ? 0 : scrollY;
     const offset = still.matches ? 0 : top;
+    const onPage = bar === page;
     pen.clearRect(0, 0, width, height);
     for (const star of stars) {
-      if (star.x > width) continue;
+      const x = (((star.x - tab * TAB_SHIFT * (0.2 + 0.8 * star.bright)) % SKY.width) + SKY.width) % SKY.width;
+      if (x > width) continue;
       const inSky = (((star.y - scroll * star.drift) % SKY.height) + SKY.height) % SKY.height;
       const y = inSky - offset;
       if (y < -8 || y > height + 8) continue;
       const wave = 0.5 + 0.5 * Math.sin(seconds * star.pace + star.phase);
       // Keep stars faint behind words, so the words stay easy to read.
-      const behind = words.some((w) => star.x > w.left && star.x < w.right && y > w.top && y < w.bottom);
-      pen.globalAlpha = (behind ? 0.3 : 1) * (0.5 + 0.5 * star.bright) * (0.25 + 0.75 * wave);
-      pen.fillStyle = star.colour;
+      const behind = words.some((w) => x > w.left && x < w.right && y > w.top && y < w.bottom);
+      pen.globalAlpha = (onPage ? PAGE_STRENGTH : behind ? 0.3 : 1) * (0.5 + 0.5 * star.bright) * (0.25 + 0.75 * wave);
+      pen.fillStyle = onPage ? "#00a8e8" : star.colour;
       pen.beginPath();
-      pen.arc(star.x, y, 0.7 + 1.1 * star.bright, 0, 2 * Math.PI);
+      pen.arc(x, y, 0.7 + 1.1 * star.bright, 0, 2 * Math.PI);
       pen.fill();
-      if (star.bright > 0.5 && !behind) { // the brightest ones glint
+      if (star.bright > (onPage ? 0.75 : 0.5) && !behind) { // the brightest ones glint
         const reach = 2 + 9 * star.bright * wave;
         pen.globalAlpha *= 0.6;
-        pen.fillRect(star.x - reach, y - 0.35, 2 * reach, 0.7);
-        pen.fillRect(star.x - 0.35, y - reach, 0.7, 2 * reach);
+        pen.fillRect(x - reach, y - 0.35, 2 * reach, 0.7);
+        pen.fillRect(x - 0.35, y - reach, 0.7, 2 * reach);
       }
     }
   }
@@ -79,9 +99,11 @@ function draw(seconds) {
 // Redraw at once while scrolling, and about 20 times a second otherwise.
 let lastTime = 0, lastScroll = -1;
 function loop(now) {
-  if (still.matches) return draw(0);
-  if (scrollY !== lastScroll || now - lastTime > 50) {
-    draw(now / 1000);
+  if (still.matches) return draw(0, skyTab(now));
+  const tab = skyTab(now);
+  if (scrollY !== lastScroll || !Number.isInteger(tab) || now - lastTime > 50) {
+    // Clock time, so the twinkling carries on from one page to the next.
+    draw((Date.now() % 1e7) / 1000, tab);
     lastTime = now;
     lastScroll = scrollY;
   }

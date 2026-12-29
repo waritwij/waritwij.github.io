@@ -7,6 +7,7 @@
   <meta name="description" content="Warit Wijitworasart, astronomy PhD researcher. Research, teaching and side projects.">
   <link rel="icon" href="assets/icon.svg">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/slide.js"></script>
   <script type="module" src="assets/stars.js"></script>
   <script type="module" src="assets/constellation.js"></script>
 </head>
@@ -29,66 +30,39 @@
     <div class="wrap intro hero">
       <div>
         <h1>Warit Wijitworasart</h1>
-        <p class="lede">Astronomy PhD Researcher. Loves exoplanets, teaching, and anime equally.</p>
+        <p class="lede">Astronomy PhD Researcher. Loves exoplanets, teaching, football, and anime equally.</p>
       </div>
-      <figure class="constellation">
-        <svg viewBox="0 0 775 603" role="img" aria-label="The constellation Pegasus">
-          <line data-from="alpheratz" data-to="scheat" x1="91" y1="119" x2="359" y2="159"/>
-          <line data-from="scheat" data-to="markab" x1="359" y1="159" x2="354" y2="396"/>
-          <line data-from="markab" data-to="algenib" x1="354" y1="396" x2="40" y2="382"/>
-          <line data-from="algenib" data-to="alpheratz" x1="40" y1="382" x2="91" y2="119"/>
-          <line data-from="markab" data-to="xi" x1="354" y1="396" x2="435" y2="452"/>
-          <line data-from="xi" data-to="homam" x1="435" y1="452" x2="460" y2="477"/>
-          <line data-from="homam" data-to="biham" x1="460" y1="477" x2="612" y2="563"/>
-          <line data-from="biham" data-to="enif" x1="612" y1="563" x2="735" y2="485"/>
-          <line data-from="scheat" data-to="matar" x1="359" y1="159" x2="443" y2="117"/>
-          <line data-from="matar" data-to="pi" x1="443" y1="117" x2="574" y2="50"/>
-          <line data-from="scheat" data-to="mu" x1="359" y1="159" x2="417" y2="223"/>
-          <line data-from="mu" data-to="lambda" x1="417" y1="223" x2="432" y2="242"/>
-          <line data-from="lambda" data-to="iota" x1="432" y1="242" x2="598" y2="199"/>
-          <line data-from="iota" data-to="kappa" x1="598" y1="199" x2="697" y2="181"/>
-          <g data-star="alpheratz" data-name="Alpheratz" data-x="91" data-y="119" transform="translate(91 119)"><circle r="9.0"/></g>
-          <g data-star="scheat" data-name="Scheat" data-x="359" data-y="159" transform="translate(359 159)"><circle r="8.2"/></g>
-          <g data-star="markab" data-name="Markab" data-x="354" data-y="396" transform="translate(354 396)"><circle r="8.0"/></g>
-          <g data-star="algenib" data-name="Algenib" data-x="40" data-y="382" transform="translate(40 382)"><circle r="7.3"/></g>
-          <g data-star="xi" data-name="Xi Pegasi" data-x="435" data-y="452" transform="translate(435 452)"><circle r="4.3"/></g>
-          <g data-star="homam" data-name="Homam" data-x="460" data-y="477" transform="translate(460 477)"><circle r="6.0"/></g>
-          <g data-star="biham" data-name="Biham" data-x="612" data-y="563" transform="translate(612 563)"><circle r="5.7"/></g>
-          <g data-star="enif" data-name="Enif" data-x="735" data-y="485" transform="translate(735 485)"><circle r="8.2"/></g>
-          <g data-star="matar" data-name="Matar" data-x="443" data-y="117" transform="translate(443 117)"><circle r="7.0"/></g>
-          <g data-star="pi" data-name="Pi² Pegasi" data-x="574" data-y="50" transform="translate(574 50)"><circle r="4.1"/></g>
-          <g data-star="mu" data-name="Sadalbari" data-x="417" data-y="223" transform="translate(417 223)"><circle r="5.8"/></g>
-          <g data-star="lambda" data-name="Lambda Pegasi" data-x="432" data-y="242" transform="translate(432 242)"><circle r="4.8"/></g>
-          <g data-star="iota" data-name="Iota Pegasi" data-x="598" data-y="199" transform="translate(598 199)"><circle r="5.2"/></g>
-          <g data-star="kappa" data-name="Kappa Pegasi" data-x="697" data-y="181" transform="translate(697 181)"><circle r="4.4"/></g>
-          <g data-star="51" data-name="51 Pegasi" data-x="386" data-y="294" transform="translate(386 294)"><circle class="host" r="6"/><circle class="orbit" r="20"/><circle class="planet" cx="20" r="4"/></g>
-          <text></text>
-        </svg>
-        <figcaption>Pegasus. The star with a planet is 51 Pegasi, where the first planet around a Sun-like star was found.</figcaption>
+      <figure class="constellation" hidden>
+        <svg viewBox="0 0 775 600" role="img"></svg>
+        <figcaption>
+          <h2>Exoplanet of the week <strong data-planet></strong></h2>
+          <p data-fact></p>
+          <p data-numbers></p>
+        </figcaption>
       </figure>
     </div>
     <div class="wrap">
       <section class="about" aria-label="About me">
         <div class="photo todo">[Your photo]</div>
         <div>
-          <p><span class="todo">[Who you are and what you are working on now. Two or three sentences.]</span></p>
-          <p><span class="todo">[How you got here, or what you care about outside work. Two or three sentences.]</span></p>
+          <p>I’m an astronomy PhD student at the University of Manchester. I’m currently simulating how many transiting exoplanets the Roman Space Telescope will find in its Galactic Bulge Time Domain Survey (GBTDS).</p>
+          <p>I’m from Bangkok, Thailand, and I’ve loved astronomy since I was young, from learning how to stargaze to learning the maths and physics behind stars, planets and other cosmic objects. I competed in astronomy in high school, then earned a government scholarship to study it from undergraduate all the way to PhD.</p>
+          <p>Outside astronomy, I’m an avid football watcher and a long-suffering Manchester United fan. I also watch anime, read manga and play games. My favourite film of all time is, of course, <cite>Interstellar</cite>.</p>
         </div>
       </section>
       <ul class="doors">
         <li><a href="research.html"><strong>Research</strong><span>My work in astronomy, explained in plain language.</span></a></li>
         <li><a href="teaching.html"><strong>Teaching</strong><span>Tutoring online with IDKCLASS and Quad Academy.</span></a></li>
-        <li><a href="playground.html"><strong>Playground</strong><span>Side projects I make for fun.</span></a></li>
+        <li><a href="playground.html"><strong>Playground</strong><span>Side projects, and what I’m watching, reading and playing.</span></a></li>
       </ul>
     </div>
   </main>
 
   <footer class="bottom">
     <div class="wrap">
-      <span>Get in touch</span>
+      <a href="mailto:warit.wijitworsart@postgrad.manchester.ac.uk">warit.wijitworsart@<wbr>postgrad.manchester.ac.uk</a>
       <ul class="links">
-        <li><span class="todo">[Email]</span></li>
-        <li><span class="todo">[Google Scholar or ORCID]</span></li>
+        <li><a href="https://orcid.org/0009-0007-0022-410X">ORCID</a></li>
         <li><a href="https://github.com/waritwij">GitHub</a></li>
       </ul>
     </div>

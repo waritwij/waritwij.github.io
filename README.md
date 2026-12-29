@@ -10,7 +10,8 @@ My personal website. Plain HTML and CSS, served by GitHub Pages with nothing to 
 | Playground | `playground.html` |
 | Colours, font and background tints | `assets/style.css` |
 | Stars in the menu and footer | `assets/stars.js` |
-| Constellation on Home | `index.html` (drawing), `assets/constellation.js` (movement) |
+| Exoplanet of the week | `assets/exoplanets.js` (planets and facts), `assets/constellation.js` (drawing) |
+| Sliding between tabs | `assets/slide.js` and `assets/style.css` |
 | Pluckable strings on Playground | `assets/string.js` |
 
 ## Updating the site
