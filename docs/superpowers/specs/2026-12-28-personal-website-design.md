@@ -80,3 +80,6 @@ Typography, layout details, placeholder styling, 404 page.
 - Speed: redrawing the full-screen star canvas 20 times a second kept the browser busy. It now redraws 5 times a second at rest, the bars 15. Tried and rejected: fading several full-screen layers, which made scrolling slower.
 - The other tabs are fetched in advance (`assets/ahead.js`), the font loads early, and the slide takes 0.45s.
 - Home's first part now fits phones down to 320 x 568.
+
+## Revision 13 (2026-12-29)
+- CV is in the menu. It links to the PDF that the CV repository builds from LaTeX each time Overleaf syncs.
