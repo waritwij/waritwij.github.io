@@ -1,5 +1,5 @@
 // Draws the exoplanet of the week (from exoplanets.js) and lets you nudge its
-// constellation: stars lean towards the pointer, spring back afterwards, and
+// constellation: stars lean towards the pointer, settle back afterwards, and
 // the nearest one shows its name. Visitors whose device asks for reduced
 // motion still get the names, but nothing moves.
 import { planets } from "./exoplanets.js";
@@ -8,6 +8,9 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const figure = document.querySelector(".constellation");
 const svg = figure.querySelector("svg");
 const REACH = 190; // how far away (in drawing units) stars feel the pointer
+const PULL = 0.25; // how far they lean towards it, 0 to 1
+const STIFFNESS = 260; // higher returns faster
+const DAMPING = 32; // higher wobbles less; about 2 x the square root of STIFFNESS stops it entirely
 
 const FIRST_MONDAY = Date.UTC(2026, 11, 28); // the week the list starts from
 const week = Math.floor((Date.now() - FIRST_MONDAY) / (7 * 24 * 60 * 60 * 1000));
@@ -62,12 +65,12 @@ function step(now) {
     let goalX = 0, goalY = 0;
     if (pointer) {
       const x = pointer.x - s.x, y = pointer.y - s.y;
-      const pull = 0.5 * Math.max(0, 1 - Math.hypot(x, y) / REACH);
+      const pull = PULL * Math.max(0, 1 - Math.hypot(x, y) / REACH);
       goalX = x * pull;
       goalY = y * pull;
     }
-    s.vx += ((goalX - s.dx) * 110 - s.vx * 6) * dt;
-    s.vy += ((goalY - s.dy) * 110 - s.vy * 6) * dt;
+    s.vx += ((goalX - s.dx) * STIFFNESS - s.vx * DAMPING) * dt;
+    s.vy += ((goalY - s.dy) * STIFFNESS - s.vy * DAMPING) * dt;
     s.dx += s.vx * dt;
     s.dy += s.vy * dt;
     if (Math.hypot(s.vx, s.vy) > 0.5 || Math.hypot(goalX - s.dx, goalY - s.dy) > 0.1) moving = true;

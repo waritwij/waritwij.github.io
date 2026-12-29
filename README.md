@@ -22,4 +22,10 @@ On GitHub, open the file from the table, click the pencil icon, change the text,
 - **Menu and footer** are repeated in every page, including `404.html`, so change them in all five files.
 - **CV:** add `cv.pdf` next to `index.html`, then replace `<span class="todo">[CV]</span>` with `<a href="/cv.pdf">CV</a>`.
 
+## Licence
+
+- **Code** (HTML structure, CSS and JavaScript): [MIT](LICENSE). Reuse it freely, and keep the copyright notice.
+- **Writing, photos, CV and research content**: © 2026 Warit Wijitworasart, all rights reserved. Please ask before reusing it. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- **Other people's work** keeps its own licence: the star data comes from [d3-celestial](https://github.com/ofrohn/d3-celestial) (`assets/d3-celestial-LICENSE.txt`), and planet data from the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/).
+
 The font is [Jost](https://indestructibletype.com/Jost.html), under the licence in `assets/jost-LICENSE.txt`.
