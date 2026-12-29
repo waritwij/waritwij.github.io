@@ -67,3 +67,7 @@ Typography, layout details, placeholder styling, 404 page.
 ## Revision 9 (owner feedback, 2026-12-29)
 - The first part of Home and Playground fills the window at any height (up to 56rem), with a small arrow to the next part. Phones scroll normally.
 - Blogs block added between "Right now" and "Side projects", marked as under construction.
+
+## Revision 10 (owner feedback, 2026-12-29)
+- The arrow scrolls smoothly. One scroll glides between the first two parts of Home and Playground (`assets/glide.js`).
+- CSS scroll snapping was tried and rejected: one mouse wheel click bounced back, so the page felt stuck.

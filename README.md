@@ -11,6 +11,7 @@ My personal website. Plain HTML and CSS, served by GitHub Pages with nothing to 
 | Colours, font and background tints | `assets/style.css` |
 | Stars in the menu and footer | `assets/stars.js` |
 | Exoplanet of the week | `assets/exoplanets.js` (planets and facts), `assets/constellation.js` (drawing) |
+| Gliding between the first two parts of Home and Playground | `assets/glide.js` |
 | Sliding between tabs | `assets/slide.js` and `assets/style.css` |
 
 ## Updating the site

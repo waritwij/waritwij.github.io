@@ -20,7 +20,7 @@
 
 /* Keeps things you jump to from hiding under the locked menu bar */
 html { scroll-padding-top: 6.5rem; }
-@media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
