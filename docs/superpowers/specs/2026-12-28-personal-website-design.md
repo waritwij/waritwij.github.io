@@ -56,3 +56,6 @@ Typography, layout details, placeholder styling, 404 page.
 - Real photo, research, teaching and Roman project text. No placeholders remain.
 - Side projects shows one "coming soon" panel. CV stays out of the menu until it is updated.
 - Planned: a blog in its own repo, with a block of latest posts on Playground between "Right now" and "Side projects".
+
+## Revision 7 (owner feedback, 2026-12-29)
+- Strings removed from Playground: they no longer fit the astronomy theme.

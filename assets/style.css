@@ -126,12 +126,6 @@ a:hover { text-decoration-color: currentColor; }
 .top .links a:hover { border-color: var(--blue); }
 .top .links a[aria-current] { border-color: var(--bright); }
 
-/* The line you can pluck (see string.js) */
-.string { display: block; width: 100%; height: 11rem; touch-action: pan-y; }
-.string path { fill: none; stroke: var(--bright); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.string path:nth-child(2) { stroke: var(--blue); }
-.string path:nth-child(3) { stroke: var(--navy); }
-
 .intro { padding-block: clamp(3rem, 8vw, 6rem) 0; }
 .lede { font-size: clamp(1.2rem, 2.5vw, 1.5rem); line-height: 1.45; max-width: 44ch; margin-top: 1.25rem; text-wrap: balance; }
 .section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
@@ -184,11 +178,11 @@ a:hover { text-decoration-color: currentColor; }
 /* Playground */
 .now { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3rem); margin: 1.5rem 0 0; }
 .now div { border-top: 1px solid var(--rule); padding-top: 1rem; }
+.now div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .now dt { font-weight: 500; }
 .now dd { margin: 0.15rem 0 0; }
 .section > h2 + .grid { margin-top: 1.5rem; }
 .soon { max-width: none; margin-top: 1.5rem; padding: 2rem; border-radius: 1rem; background: var(--navy); color: var(--white); font-size: 1.3125rem; }
-.play .string { height: 15rem; }
 .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.5rem 1.5rem; }
 .grid article { grid-column: span 2; }
 .grid article:nth-child(4n + 1) { grid-column: span 4; }
@@ -204,5 +198,4 @@ a:hover { text-decoration-color: currentColor; }
   .top .links { font-size: 1rem; column-gap: 0.75rem; }
   .top .wrap { min-height: 0; padding-block: 0.6rem; }
   .grid article, .grid article:nth-child(n) { grid-column: 1 / -1; }
-  .string, .play .string { height: 9rem; }
 }

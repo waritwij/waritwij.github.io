@@ -12,7 +12,6 @@ My personal website. Plain HTML and CSS, served by GitHub Pages with nothing to 
 | Stars in the menu and footer | `assets/stars.js` |
 | Exoplanet of the week | `assets/exoplanets.js` (planets and facts), `assets/constellation.js` (drawing) |
 | Sliding between tabs | `assets/slide.js` and `assets/style.css` |
-| Pluckable strings on Playground | `assets/string.js` |
 
 ## Updating the site
 
