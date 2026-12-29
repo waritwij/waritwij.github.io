@@ -59,3 +59,7 @@ Typography, layout details, placeholder styling, 404 page.
 
 ## Revision 7 (owner feedback, 2026-12-29)
 - Strings removed from Playground: they no longer fit the astronomy theme.
+
+## Revision 8 (owner feedback, 2026-12-29)
+- Smaller page titles and tighter spacing, so both schools and all of "Right now" fit on a laptop screen without scrolling.
+- Tab icon is now a planet orbiting a star, replacing the wave.

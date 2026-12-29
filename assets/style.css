@@ -126,9 +126,11 @@ a:hover { text-decoration-color: currentColor; }
 .top .links a:hover { border-color: var(--blue); }
 .top .links a[aria-current] { border-color: var(--bright); }
 
-.intro { padding-block: clamp(3rem, 8vw, 6rem) 0; }
-.lede { font-size: clamp(1.2rem, 2.5vw, 1.5rem); line-height: 1.45; max-width: 44ch; margin-top: 1.25rem; text-wrap: balance; }
+.intro { padding-block: clamp(2rem, 4vw, 2.75rem) 0; }
+.intro h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); }
+.lede { font-size: clamp(1.2rem, 2.5vw, 1.5rem); line-height: 1.45; max-width: 60ch; margin-top: 0.75rem; text-wrap: balance; }
 .section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.intro + .section, .intro + .wrap > .section:first-child { padding-top: clamp(2rem, 3vw, 2.5rem); }
 .section + .section { padding-top: 0; }
 
 /* Home */
@@ -172,7 +174,7 @@ a:hover { text-decoration-color: currentColor; }
 .section > h2 + .entry { margin-top: 1.5rem; }
 .schools { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 6vw, 5rem); }
 .schools article { border-top: 3px solid var(--navy); padding-top: 1.25rem; }
-.schools dt { font-weight: 500; margin-top: 1.25rem; }
+.schools dt { font-weight: 500; margin-top: 1rem; }
 .schools dd { margin: 0.15rem 0 0; }
 
 /* Playground */
