@@ -6,10 +6,13 @@
   <title>Warit Wijitworasart</title>
   <meta name="description" content="Warit Wijitworasart, astronomy PhD researcher. Research, teaching and side projects.">
   <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" href="assets/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/slide.js"></script>
   <script type="module" src="assets/stars.js"></script>
+  <script type="module" src="assets/ahead.js"></script>
   <script type="module" src="assets/glide.js"></script>
+  <link rel="modulepreload" href="assets/exoplanets.js">
   <script type="module" src="assets/constellation.js"></script>
 </head>
 <body>
@@ -45,7 +48,7 @@
     <div class="wrap">
       <section class="about" id="about" aria-label="About me">
         <figure class="photo">
-          <img src="assets/warit.jpg" width="840" height="1050" alt="Warit in a black NASA hoodie, looking across a frozen lake under a clear blue sky">
+          <img src="assets/warit.jpg" fetchpriority="low" width="840" height="1050" alt="Warit in a black NASA hoodie, looking across a frozen lake under a clear blue sky">
           <figcaption>Island Pond, Vermont, on the day of the total solar eclipse, 8 April 2024</figcaption>
         </figure>
         <div>

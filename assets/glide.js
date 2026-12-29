@@ -33,7 +33,10 @@ addEventListener("wheel", (event) => {
   const now = performance.now(), size = Math.abs(event.deltaY);
   // A finished swipe fades away. A pause, a sudden push or a steady scroll means
   // the visitor wants to move again.
-  const newSwipe = event.timeStamp - lastInput > 150 || size > lastSize * 2.5 + 10;
+  // On a busy computer the fading swipe can stutter, so a short pause only counts
+  // if the next push is no weaker.
+  const pause = event.timeStamp - lastInput;
+  const newSwipe = pause > 400 || (pause > 150 && size >= lastSize) || size > lastSize * 2.5 + 10;
   steady = size >= 20 && size >= lastSize ? steady + 1 : 0;
   lastWheel = now;
   lastInput = event.timeStamp;

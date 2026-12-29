@@ -75,3 +75,8 @@ Typography, layout details, placeholder styling, 404 page.
 ## Revision 11 (owner feedback, 2026-12-29)
 - Phones: tints and stars are part of the page, not pinned, because iOS 26 Safari cuts pinned things off above its floating toolbar (white strip).
 - Phones: Home's first part fits the screen, with a smaller constellation and planet text, and snaps to the next part. It runs 4rem past Safari's full height so the photo doesn't peek out under the toolbar.
+
+## Revision 12 (owner feedback, 2026-12-29)
+- Speed: redrawing the full-screen star canvas 20 times a second kept the browser busy. It now redraws 5 times a second at rest, the bars 15. Tried and rejected: fading several full-screen layers, which made scrolling slower.
+- The other tabs are fetched in advance (`assets/ahead.js`), the font loads early, and the slide takes 0.45s.
+- Home's first part now fits phones down to 320 x 568.
