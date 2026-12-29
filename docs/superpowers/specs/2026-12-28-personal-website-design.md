@@ -83,3 +83,6 @@ Typography, layout details, placeholder styling, 404 page.
 
 ## Revision 13 (2026-12-29)
 - CV is in the menu. It links to the PDF that the CV repository builds from LaTeX each time Overleaf syncs.
+
+## Revision 14 (owner feedback, 2026-12-29)
+- iPhone: Safari painted white behind the clock while a tab slid in. iPhones and iPads no longer use view transitions; the arriving page slides in with a plain animation instead. Not after Back.

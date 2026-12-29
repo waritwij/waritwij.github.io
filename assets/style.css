@@ -64,8 +64,10 @@ body::before {
 
 /* Changing tab slides the page sideways while the sky and both bars stay put.
    Browsers that can't do this yet simply change page. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
+@supports not (-webkit-touch-callout: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
 }
 body::before { view-transition-name: glow; }
 .sky { view-transition-name: sky; }
@@ -90,6 +92,18 @@ body::before { view-transition-name: glow; }
 @keyframes from-right { from { transform: translateX(100%); } }
 @keyframes to-right { to { transform: translateX(100%); } }
 @keyframes from-left { from { transform: translateX(-100%); } }
+
+/* iPhone and iPad (only they know -webkit-touch-callout): the slide above makes
+   Safari flash white behind the clock. So here only the arriving page slides in,
+   and not after Back, where Safari has its own swipe. */
+@supports (-webkit-touch-callout: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    html, body { overflow-x: clip; } /* both, or the page gets wider mid-slide */
+    :root:not([data-returned]) main { animation: 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    :root[data-slide="forward"]:not([data-returned]) main { animation-name: from-right; }
+    :root[data-slide="back"]:not([data-returned]) main { animation-name: from-left; }
+  }
+}
 
 main { flex: 1; }
 
