@@ -20,6 +20,7 @@
 
 /* Keeps things you jump to from hiding under the locked menu bar */
 html { scroll-padding-top: 6.5rem; }
+@media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
@@ -133,6 +134,18 @@ a:hover { text-decoration-color: currentColor; }
 .intro + .section, .intro + .wrap > .section:first-child { padding-top: clamp(2rem, 3vw, 2.5rem); }
 .section + .section { padding-top: 0; }
 
+/* The first part of Home and Playground fills the window below the menu bar,
+   whatever its height, so the next part is never cut in half. Very tall
+   windows stop at 56rem and simply show more of the page. */
+.screen { position: relative; min-height: min(100svh - 4.5rem, 56rem); }
+.screen:not(.hero) { display: flex; flex-direction: column; }
+.screen > .section { flex: 1; display: flex; flex-direction: column; padding-bottom: 4rem; }
+.screen .now { flex: 1; }
+.screen + .wrap > :first-child { padding-top: 2.5rem; scroll-margin-top: -2rem; }
+.more { position: absolute; left: 50%; bottom: 0.5rem; width: 2.75rem; height: 2.75rem; margin-left: -1.375rem; padding: 0.5rem; }
+.more svg { display: block; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.more:hover svg { stroke: var(--navy); }
+
 /* Home */
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem); }
 
@@ -140,7 +153,7 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Stars sit at their real sky positions, and brighter ones are drawn bigger */
 .constellation { margin: 0; }
-.constellation svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.constellation svg { display: block; width: 100%; max-width: max(18rem, (100svh - 23.5rem) * 1.29); overflow: visible; touch-action: pan-y; }
 .constellation line { stroke: var(--blue); stroke-width: 1.5; opacity: 0.55; }
 .constellation circle { fill: var(--navy); }
 .constellation .host { fill: var(--bright); }
@@ -194,6 +207,10 @@ a:hover { text-decoration-color: currentColor; }
 .grid article:nth-child(4n + 3) .picture { background: #00a8e840; }
 
 @media (max-width: 44rem) {
+  .screen { min-height: 0; }
+  .screen > .section { padding-bottom: 2rem; }
+  .more { display: none; }
+  .constellation svg { max-width: none; }
   .hero, .about, .doors, .entry, .schools { grid-template-columns: 1fr; }
   .doors { gap: 0.5rem; }
   .photo { max-width: 17rem; }

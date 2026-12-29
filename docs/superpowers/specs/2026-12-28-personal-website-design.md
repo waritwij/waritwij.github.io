@@ -63,3 +63,7 @@ Typography, layout details, placeholder styling, 404 page.
 ## Revision 8 (owner feedback, 2026-12-29)
 - Smaller page titles and tighter spacing, so both schools and all of "Right now" fit on a laptop screen without scrolling.
 - Tab icon is now a planet orbiting a star, replacing the wave.
+
+## Revision 9 (owner feedback, 2026-12-29)
+- The first part of Home and Playground fills the window at any height (up to 56rem), with a small arrow to the next part. Phones scroll normally.
+- Blogs block added between "Right now" and "Side projects", marked as under construction.
