@@ -178,6 +178,7 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Research and Teaching */
 .entry { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 2rem; padding-block: 2rem; border-top: 1px solid var(--rule); }
+.entry strong { font-weight: 500; }
 .entry .when { margin: 0; font-weight: 500; color: var(--navy); }
 .section > h2 + .entry { margin-top: 1.5rem; }
 .schools { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 6vw, 5rem); }
