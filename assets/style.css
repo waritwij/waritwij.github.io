@@ -14,15 +14,17 @@
   --bright: #00a8e8; /* accents only: too pale for text on white */
   --rule: #00345933;
   --gutter: clamp(1.25rem, 5vw, 4rem);
+  --bar: 4.5rem; /* height of the menu bar */
 }
 
 * { box-sizing: border-box; }
 
 /* Keeps things you jump to from hiding under the locked menu bar */
-html { scroll-padding-top: 6.5rem; }
+html { scroll-padding-top: calc(var(--bar) + 2rem); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   display: flex;
@@ -48,6 +50,18 @@ body::before {
 /* Stars behind the page (see stars.js) */
 .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 
+/* Phones: Safari cuts pinned things off above its floating toolbar, which left a
+   white strip. So here the tints and stars are part of the page and scroll with it. */
+@media (max-width: 44rem) {
+  body::before, .sky { position: absolute; }
+  body::before {
+    background:
+      radial-gradient(95vw 36rem at 95% 26rem, #00a8e82b, transparent 70%) 0 0 / 100% 90rem,
+      radial-gradient(85vw 36rem at -5% 64rem, #007ea71c, transparent 70%) 0 0 / 100% 90rem,
+      var(--white);
+  }
+}
+
 /* Changing tab slides the page sideways while the sky and both bars stay put.
    Browsers that can't do this yet simply change page. */
 @media (prefers-reduced-motion: no-preference) {
@@ -65,6 +79,7 @@ body::before { view-transition-name: glow; }
 ::view-transition-group(bottom) { z-index: 3; }
 ::view-transition-group(top) { z-index: 4; }
 ::view-transition-old(glow), ::view-transition-old(sky), ::view-transition-old(top), ::view-transition-old(bottom) { display: none; }
+::view-transition-group(glow), ::view-transition-group(sky) { animation: none; }
 ::view-transition-new(glow), ::view-transition-new(sky), ::view-transition-new(top), ::view-transition-new(bottom) { animation: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 [data-slide="forward"]::view-transition-old(root) { animation-name: to-left; }
@@ -137,7 +152,7 @@ a:hover { text-decoration-color: currentColor; }
 /* The first part of Home and Playground fills the window below the menu bar,
    whatever its height, so the next part is never cut in half. Very tall
    windows stop at 56rem and simply show more of the page. */
-.screen { position: relative; min-height: min(100svh - 4.5rem, 56rem); }
+.screen { position: relative; min-height: min(100svh - var(--bar), 56rem); }
 .screen:not(.hero) { display: flex; flex-direction: column; }
 .screen > .section { flex: 1; display: flex; flex-direction: column; padding-bottom: 4rem; }
 .screen .now { flex: 1; }
@@ -207,14 +222,28 @@ a:hover { text-decoration-color: currentColor; }
 .grid article:nth-child(4n + 3) .picture { background: #00a8e840; }
 
 @media (max-width: 44rem) {
+  :root { --bar: 5.8rem; }
   .screen { min-height: 0; }
+  .hero.screen { min-height: calc(100lvh - var(--bar)); align-content: start; gap: 1.5rem; padding-block: 1.5rem; }
   .screen > .section { padding-bottom: 2rem; }
   .more { display: none; }
-  .constellation svg { max-width: none; }
+  /* Sized so the planet's text fits above the browser's own toolbar */
+  .constellation svg { max-width: max(10rem, (100svh - var(--bar) - 22.5rem) * 1.29); }
+  .constellation figcaption { min-height: 0; }
+  .constellation h2 strong { font-size: 1.375rem; }
+  .constellation p { max-width: none; font-size: 1rem; line-height: 1.4; }
   .hero, .about, .doors, .entry, .schools { grid-template-columns: 1fr; }
   .doors { gap: 0.5rem; }
   .photo { max-width: 17rem; }
   .top .links { font-size: 1rem; column-gap: 0.75rem; }
   .top .wrap { min-height: 0; padding-block: 0.6rem; }
   .grid article, .grid article:nth-child(n) { grid-column: 1 / -1; }
+}
+
+/* On phones tall enough to fit it, Home settles on its first part or the next. */
+@media (max-width: 44rem) and (pointer: coarse) and (min-height: 37.5rem) {
+  html:has(.hero) { scroll-snap-type: y mandatory; }
+  .hero, .hero + .wrap { scroll-snap-align: start; }
+  .hero + .wrap { scroll-margin-top: -2rem; }
+  .bottom { scroll-snap-align: end; }
 }

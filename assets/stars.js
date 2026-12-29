@@ -64,34 +64,66 @@ function skyTab(now) {
   return change.from + (change.to - change.from) * (1 - (1 - t) ** 3);
 }
 
+function drawStar(pen, star, x, y, seconds, onPage, behind) {
+  const wave = 0.5 + 0.5 * Math.sin(seconds * star.pace + star.phase);
+  pen.globalAlpha = (onPage ? PAGE_STRENGTH : behind ? 0.3 : 1) * (0.5 + 0.5 * star.bright) * (0.25 + 0.75 * wave);
+  pen.fillStyle = onPage ? "#00a8e8" : star.colour;
+  pen.beginPath();
+  pen.arc(x, y, 0.7 + 1.1 * star.bright, 0, 2 * Math.PI);
+  pen.fill();
+  if (star.bright > (onPage ? 0.75 : 0.5) && !behind) { // the brightest ones glint
+    const reach = 2 + 9 * star.bright * wave;
+    pen.globalAlpha *= 0.6;
+    pen.fillRect(x - reach, y - 0.35, 2 * reach, 0.7);
+    pen.fillRect(x - 0.35, y - reach, 0.7, 2 * reach);
+  }
+}
+
+const wrap = (value, size) => ((value % size) + size) % size;
+const skyX = (star, tab) => wrap(star.x - tab * TAB_SHIFT * (0.2 + 0.8 * star.bright), SKY.width);
+
+// On phones the page's stars scroll with it (see .sky in style.css). The sky
+// repeats down the page, and only the stretch near the screen is redrawn (or
+// all of it, once, when nothing is meant to move).
+function drawScrollingPage(pen, top, width, height, seconds, tab) {
+  const from = still.matches ? 0 : Math.max(0, -top - 100);
+  const to = still.matches ? height : Math.min(height, -top + screen.height + 100);
+  pen.save();
+  pen.beginPath();
+  pen.rect(0, from, width, to - from);
+  pen.clip();
+  pen.clearRect(0, from, width, to - from);
+  for (let tile = Math.floor(from / SKY.height); tile * SKY.height < to; tile++) {
+    for (const star of stars) {
+      const x = wrap(skyX(star, tab) + tile * 1300, SKY.width); // so repeats look different
+      const y = star.y + tile * SKY.height;
+      if (x <= width && y > from - 12 && y < to + 12) drawStar(pen, star, x, y, seconds, true, false);
+    }
+  }
+  pen.restore();
+}
+
 function draw(seconds, tab = window.tabChange?.from ?? 0) {
+  const scrolls = getComputedStyle(page).position === "absolute";
   for (const { bar, pen, words } of bars) {
     const { top, bottom, width, height } = bar.getBoundingClientRect();
+    const onPage = bar === page;
+    if (onPage && scrolls) {
+      drawScrollingPage(pen, top, width, height, seconds, tab);
+      continue;
+    }
     if (!still.matches && (bottom < 0 || top > innerHeight)) continue;
     const scroll = still.matches ? 0 : scrollY;
     const offset = still.matches ? 0 : top;
-    const onPage = bar === page;
     pen.clearRect(0, 0, width, height);
     for (const star of stars) {
-      const x = (((star.x - tab * TAB_SHIFT * (0.2 + 0.8 * star.bright)) % SKY.width) + SKY.width) % SKY.width;
+      const x = skyX(star, tab);
       if (x > width) continue;
-      const inSky = (((star.y - scroll * star.drift) % SKY.height) + SKY.height) % SKY.height;
-      const y = inSky - offset;
+      const y = wrap(star.y - scroll * star.drift, SKY.height) - offset;
       if (y < -8 || y > height + 8) continue;
-      const wave = 0.5 + 0.5 * Math.sin(seconds * star.pace + star.phase);
       // Keep stars faint behind words, so the words stay easy to read.
       const behind = words.some((w) => x > w.left && x < w.right && y > w.top && y < w.bottom);
-      pen.globalAlpha = (onPage ? PAGE_STRENGTH : behind ? 0.3 : 1) * (0.5 + 0.5 * star.bright) * (0.25 + 0.75 * wave);
-      pen.fillStyle = onPage ? "#00a8e8" : star.colour;
-      pen.beginPath();
-      pen.arc(x, y, 0.7 + 1.1 * star.bright, 0, 2 * Math.PI);
-      pen.fill();
-      if (star.bright > (onPage ? 0.75 : 0.5) && !behind) { // the brightest ones glint
-        const reach = 2 + 9 * star.bright * wave;
-        pen.globalAlpha *= 0.6;
-        pen.fillRect(x - reach, y - 0.35, 2 * reach, 0.7);
-        pen.fillRect(x - 0.35, y - reach, 0.7, 2 * reach);
-      }
+      drawStar(pen, star, x, y, seconds, onPage, behind);
     }
   }
 }

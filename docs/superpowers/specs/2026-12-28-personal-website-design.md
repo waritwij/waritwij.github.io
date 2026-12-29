@@ -71,3 +71,7 @@ Typography, layout details, placeholder styling, 404 page.
 ## Revision 10 (owner feedback, 2026-12-29)
 - The arrow scrolls smoothly. One scroll glides between the first two parts of Home and Playground (`assets/glide.js`).
 - CSS scroll snapping was tried and rejected: one mouse wheel click bounced back, so the page felt stuck.
+
+## Revision 11 (owner feedback, 2026-12-29)
+- Phones: tints and stars are part of the page, not pinned, because iOS 26 Safari cuts pinned things off above its floating toolbar (white strip).
+- Phones: Home's first part fits the screen, with a smaller constellation and planet text, and snaps to the next part.
