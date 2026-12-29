@@ -51,3 +51,8 @@ Typography, layout details, placeholder styling, 404 page.
 - Pages slide sideways between tabs and the stars slide with them. Unsupported browsers change page normally; reduced motion turns it off.
 - No education tab: that belongs in the CV.
 - Bio, email, ORCID and "Right now" list added.
+
+## Revision 6 (owner feedback, 2026-12-29)
+- Real photo, research, teaching and Roman project text. No placeholders remain.
+- Side projects shows one "coming soon" panel. CV stays out of the menu until it is updated.
+- Planned: a blog in its own repo, with a block of latest posts on Playground between "Right now" and "Side projects".
