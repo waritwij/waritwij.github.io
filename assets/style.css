@@ -224,7 +224,8 @@ a:hover { text-decoration-color: currentColor; }
 @media (max-width: 44rem) {
   :root { --bar: 5.8rem; }
   .screen { min-height: 0; }
-  .hero.screen { min-height: calc(100lvh - var(--bar)); align-content: start; gap: 1.5rem; padding-block: 1.5rem; }
+  /* iPhone screens carry on about 4rem past what Safari calls the full height */
+  .hero.screen { min-height: calc(100lvh + 4rem - var(--bar)); align-content: start; gap: 1.5rem; padding-block: 1.5rem; }
   .screen > .section { padding-bottom: 2rem; }
   .more { display: none; }
   /* Sized so the planet's text fits above the browser's own toolbar */
@@ -245,5 +246,6 @@ a:hover { text-decoration-color: currentColor; }
   html:has(.hero) { scroll-snap-type: y mandatory; }
   .hero, .hero + .wrap { scroll-snap-align: start; }
   .hero + .wrap { scroll-margin-top: -2rem; }
+  .hero { scroll-margin-bottom: calc(100svh - 100lvh - 4rem); } /* so it can't rest part-way */
   .bottom { scroll-snap-align: end; }
 }
